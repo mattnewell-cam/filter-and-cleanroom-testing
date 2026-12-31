@@ -1,0 +1,9 @@
+scenario,metric,p10,p50,p90,max_station
+room_sub,Pm_PF1000_avgorient,3.67,5.27,7.04,San Francisco
+room_sub,Pm_PF1000_worstorient,4.48,6.77,9.66,San Francisco
+room_sub,Pm_PF100_avgorient,1.59,2.38,3.34,San Francisco
+room_sub,popweighted_PF,1Pa:14.18,2Pa:54.46,3Pa:141.7,4Pa:308.3,5Pa:605.5,7Pa:1963,10Pa:9056,15Pa:7.754e+04,20Pa:4.697e+05,25Pa:2.182e+06,30Pa:8.333e+06,40Pa:9.478e+07,50Pa:1.14e+09,75Pa:2.003e+12,100Pa:3.781e+16
+house_sub,Pm_PF1000_avgorient,10.3,15.2,20.3,San Francisco
+house_sub,Pm_PF1000_worstorient,11.7,17.3,23.1,San Francisco
+house_sub,Pm_PF100_avgorient,4.29,6.55,9.2,San Francisco
+house_sub,popweighted_PF,1Pa:3.428,2Pa:9.161,3Pa:18.1,4Pa:30.51,5Pa:47.08,7Pa:95.97,10Pa:226,15Pa:704.7,20Pa:1865,25Pa:4551,30Pa:1.038e+04,40Pa:4.6e+04,50Pa:1.727e+05,75Pa:2.556e+06,100Pa:2.108e+07

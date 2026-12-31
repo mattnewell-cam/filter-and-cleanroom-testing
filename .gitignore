@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+cleanroom/wind-pressure/data/raw/
+cleanroom/wind-pressure/calculator/data/
+cleanroom/wind-pressure/calculator/index.html
+cleanroom/wind-pressure/calculator/model.json

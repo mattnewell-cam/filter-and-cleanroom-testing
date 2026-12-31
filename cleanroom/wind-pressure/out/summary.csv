@@ -1,0 +1,61 @@
+scenario,metric,p10,p50,p90,max_station
+room_sub,Pm_PF1000_avgorient,3.39,4.58,6.43,San Francisco
+room_sub,Pm_PF1000_worstorient,4.71,6.46,8.56,San Francisco
+room_sub,Pm_PF100_avgorient,1.51,2.02,2.95,San Francisco
+room_sub,popweighted_PF,1Pa:18.33,2Pa:75.77,3Pa:203.5,4Pa:450,5Pa:889.7,7Pa:2874,10Pa:1.283e+04,15Pa:9.971e+04,20Pa:5.447e+05,25Pa:2.368e+06,30Pa:8.813e+06,40Pa:9.399e+07,50Pa:8.077e+08,75Pa:1.322e+11,100Pa:6.812e+13
+room_sub_phi25,Pm_PF1000_avgorient,5.12,6.75,9.87,San Francisco
+room_sub_phi25,Pm_PF1000_worstorient,6.95,10.1,13.7,San Francisco
+room_sub_phi25,Pm_PF100_avgorient,1.89,2.56,3.81,San Francisco
+room_sub_phi25,popweighted_PF,1Pa:18.1,2Pa:53.21,3Pa:111.8,4Pa:202.3,5Pa:334.8,7Pa:775.9,10Pa:2175,15Pa:9218,20Pa:3.201e+04,25Pa:9.572e+04,30Pa:2.557e+05,40Pa:1.429e+06,50Pa:6.333e+06,75Pa:1.556e+08,100Pa:2.599e+09
+room_sub_phi75,Pm_PF1000_avgorient,2.74,3.49,5.05,San Francisco
+room_sub_phi75,Pm_PF1000_worstorient,3.07,4.06,5.86,San Francisco
+room_sub_phi75,Pm_PF100_avgorient,1.1,1.45,2.13,San Francisco
+room_sub_phi75,popweighted_PF,1Pa:34.83,2Pa:162.3,3Pa:450.7,4Pa:1005,5Pa:1984,7Pa:6364,10Pa:2.789e+04,15Pa:2.074e+05,20Pa:1.08e+06,25Pa:4.454e+06,30Pa:1.569e+07,40Pa:1.472e+08,50Pa:1.118e+09,75Pa:1.339e+11,100Pa:2.497e+13
+room_subiso,Pm_PF1000_avgorient,5.22,6.94,9.84,San Francisco
+room_subiso,Pm_PF1000_worstorient,7.26,9.92,13,San Francisco
+room_subiso,Pm_PF100_avgorient,2.27,3.04,4.46,San Francisco
+room_subiso,popweighted_PF,1Pa:9.851,2Pa:32.75,3Pa:75.72,4Pa:148.1,5Pa:261.9,7Pa:681.3,10Pa:2239,15Pa:1.188e+04,20Pa:4.858e+04,25Pa:1.659e+05,30Pa:4.971e+05,40Pa:3.364e+06,50Pa:1.797e+07,75Pa:7.213e+08,100Pa:2.125e+10
+room_exposed,Pm_PF1000_avgorient,10.2,13.4,19.1,San Francisco
+room_exposed,Pm_PF1000_worstorient,14.3,19.2,25.5,San Francisco
+room_exposed,Pm_PF100_avgorient,4.43,5.9,8.7,San Francisco
+room_exposed,popweighted_PF,1Pa:3.964,2Pa:10.33,3Pa:20.1,4Pa:34.15,5Pa:53.54,7Pa:113.2,10Pa:278,15Pa:912.9,20Pa:2498,25Pa:6167,30Pa:1.402e+04,40Pa:5.98e+04,50Pa:2.119e+05,75Pa:2.954e+06,100Pa:2.73e+07
+room_sheltered,Pm_PF1000_avgorient,2.45,3.41,4.73,San Francisco
+room_sheltered,Pm_PF1000_worstorient,3.31,4.57,6.07,San Francisco
+room_sheltered,Pm_PF100_avgorient,1.17,1.53,2.24,San Francisco
+room_sheltered,popweighted_PF,1Pa:28.32,2Pa:144.9,3Pa:455.1,4Pa:1163,5Pa:2660,7Pa:1.129e+04,10Pa:6.928e+04,15Pa:7.958e+05,20Pa:5.939e+06,25Pa:3.475e+07,30Pa:1.782e+08,40Pa:3.549e+09,50Pa:6.418e+10,75Pa:4.731e+14,100Pa:4.95e+20
+room_sub_nostack,Pm_PF1000_avgorient,3.34,4.36,6.19,San Francisco
+room_sub_nostack,Pm_PF1000_worstorient,4.62,6.14,8.24,San Francisco
+room_sub_nostack,Pm_PF100_avgorient,1.4,1.9,2.82,San Francisco
+room_sub_nostack,popweighted_PF,1Pa:21.39,2Pa:85.23,3Pa:226.6,4Pa:498.6,5Pa:984.3,7Pa:3203,10Pa:1.441e+04,15Pa:1.116e+05,20Pa:6.034e+05,25Pa:2.591e+06,30Pa:9.551e+06,40Pa:1.014e+08,50Pa:8.737e+08,75Pa:1.505e+11,100Pa:1.001e+14
+room_sub_ground,Pm_PF1000_avgorient,3.35,4.73,6.7,San Francisco
+room_sub_ground,Pm_PF1000_worstorient,4.75,6.73,8.91,San Francisco
+room_sub_ground,Pm_PF100_avgorient,1.55,2.16,3.11,San Francisco
+room_sub_ground,popweighted_PF,1Pa:13.7,2Pa:63.4,3Pa:179,4Pa:401.6,5Pa:798.5,7Pa:2586,10Pa:1.159e+04,15Pa:9.145e+04,20Pa:5.084e+05,25Pa:2.245e+06,30Pa:8.455e+06,40Pa:9.17e+07,50Pa:8.018e+08,75Pa:1.359e+11,100Pa:7.127e+13
+room_sub_upper,Pm_PF1000_avgorient,3.43,4.45,6.27,San Francisco
+room_sub_upper,Pm_PF1000_worstorient,4.63,6.3,8.34,San Francisco
+room_sub_upper,Pm_PF100_avgorient,1.51,1.96,2.87,San Francisco
+room_sub_upper,popweighted_PF,1Pa:19.8,2Pa:80.32,3Pa:215.4,4Pa:476.5,5Pa:943.5,7Pa:3056,10Pa:1.364e+04,15Pa:1.051e+05,20Pa:5.685e+05,25Pa:2.447e+06,30Pa:9.045e+06,40Pa:9.546e+07,50Pa:8.099e+08,75Pa:1.298e+11,100Pa:6.619e+13
+room_sub_rms2x,Pm_PF1000_avgorient,5.17,6.87,9.66,San Francisco
+room_sub_rms2x,Pm_PF1000_worstorient,6.48,9.01,12.1,San Francisco
+room_sub_rms2x,Pm_PF100_avgorient,2.27,3.04,4.46,San Francisco
+room_sub_rms2x,popweighted_PF,1Pa:9.375,2Pa:31.82,3Pa:74.72,4Pa:147.8,5Pa:264.1,7Pa:702.8,10Pa:2353,15Pa:1.228e+04,20Pa:4.866e+04,25Pa:1.6e+05,30Pa:4.606e+05,40Pa:2.884e+06,50Pa:1.404e+07,75Pa:4.162e+08,100Pa:8.396e+09
+room_sub_rmshalf,Pm_PF1000_avgorient,2.74,3.78,5.29,San Francisco
+room_sub_rmshalf,Pm_PF1000_worstorient,3.93,5.45,7.19,San Francisco
+room_sub_rmshalf,Pm_PF100_avgorient,1.27,1.66,2.43,San Francisco
+room_sub_rmshalf,popweighted_PF,1Pa:25.61,2Pa:117.7,3Pa:341.3,4Pa:810.2,5Pa:1744,7Pa:6884,10Pa:4.012e+04,15Pa:4.498e+05,20Pa:3.384e+06,25Pa:2.085e+07,30Pa:1.139e+08,40Pa:2.381e+09,50Pa:6.693e+10,75Pa:1.21e+16,100Pa:+Inf
+house_sub,Pm_PF1000_avgorient,9.81,12.8,18.4,San Francisco
+house_sub,Pm_PF1000_worstorient,11.2,14.7,21,San Francisco
+house_sub,Pm_PF100_avgorient,4.08,5.46,8.01,San Francisco
+house_sub,popweighted_PF,1Pa:4.074,2Pa:11.28,3Pa:23.4,4Pa:41.05,5Pa:65.12,7Pa:137.3,10Pa:332.4,15Pa:1056,20Pa:2795,25Pa:6737,30Pa:1.502e+04,40Pa:6.196e+04,50Pa:2.134e+05,75Pa:2.73e+06,100Pa:2.24e+07
+house_subiso,Pm_PF1000_avgorient,15.1,19.9,28.4,San Francisco
+house_subiso,Pm_PF1000_worstorient,17,22.4,31.9,San Francisco
+house_subiso,Pm_PF100_avgorient,6.13,8.27,12.2,San Francisco
+house_subiso,popweighted_PF,1Pa:2.939,2Pa:7.103,3Pa:12.96,4Pa:20.54,5Pa:30.07,7Pa:56.29,10Pa:118.8,15Pa:311.9,20Pa:683.3,25Pa:1353,30Pa:2547,40Pa:8074,50Pa:2.249e+04,75Pa:1.955e+05,100Pa:1.154e+06
+house_exposed,Pm_PF1000_avgorient,29.2,38.4,54.3,San Francisco
+house_exposed,Pm_PF1000_worstorient,33.6,44.4,62.4,San Francisco
+house_exposed,Pm_PF100_avgorient,12,16.3,24.1,San Francisco
+house_exposed,popweighted_PF,1Pa:1.561,2Pa:3.241,3Pa:5.259,4Pa:7.618,5Pa:10.34,7Pa:17.05,10Pa:30.85,15Pa:66.66,20Pa:123.8,25Pa:207.9,30Pa:330.3,40Pa:741.4,50Pa:1513,75Pa:7366,100Pa:2.839e+04
+house_sheltered,Pm_PF1000_avgorient,6.86,9.14,12.8,San Francisco
+house_sheltered,Pm_PF1000_worstorient,7.63,10.1,14.4,San Francisco
+house_sheltered,Pm_PF100_avgorient,3.11,4.07,5.89,San Francisco
+house_sheltered,popweighted_PF,1Pa:5.146,2Pa:16.07,3Pa:37.84,4Pa:74.08,5Pa:128,7Pa:308.2,10Pa:875.5,15Pa:3624,20Pa:1.224e+04,25Pa:3.566e+04,30Pa:9.312e+04,40Pa:4.959e+05,50Pa:2.08e+06,75Pa:4.2e+07,100Pa:5.931e+08

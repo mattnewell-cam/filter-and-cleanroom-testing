@@ -1,0 +1,9 @@
+scenario,metric,p10,p50,p90,max_station
+room_sub,Pm_PF1000_avgorient,2.96,4.4,5.74,Albuquerque
+room_sub,Pm_PF1000_worstorient,3.77,5.42,7.06,Albuquerque
+room_sub,Pm_PF100_avgorient,1.2,1.72,2.65,Albuquerque
+room_sub,popweighted_PF,1Pa:23.29,2Pa:99.95,3Pa:277.8,4Pa:631.7,5Pa:1279,7Pa:4287,10Pa:1.964e+04,15Pa:1.444e+05,20Pa:6.958e+05,25Pa:2.696e+06,30Pa:9.093e+06,40Pa:7.072e+07,50Pa:3.972e+08,75Pa:4.544e+10,100Pa:2.486e+13
+house_sub,Pm_PF1000_avgorient,8.43,12.5,16.6,Albuquerque
+house_sub,Pm_PF1000_worstorient,9.58,14.4,19.1,Albuquerque
+house_sub,Pm_PF100_avgorient,3.24,4.75,7.33,Albuquerque
+house_sub,popweighted_PF,1Pa:4.929,2Pa:14.27,3Pa:29.85,4Pa:52.41,5Pa:83.64,7Pa:179.9,10Pa:449,15Pa:1485,20Pa:4062,25Pa:1.002e+04,30Pa:2.253e+04,40Pa:8.934e+04,50Pa:2.788e+05,75Pa:2.909e+06,100Pa:2.001e+07

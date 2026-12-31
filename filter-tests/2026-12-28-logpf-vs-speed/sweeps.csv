@@ -1,0 +1,111 @@
+material,piece,state,volts,pressure_pa,speed_cm_s,through_pct,log_pf
+BFE99,23 Dec,fresh,3,5.39,0.88,0.1056,2.976
+BFE99,23 Dec,fresh,4,10.55,1.73,0.8874,2.052
+BFE99,23 Dec,fresh,5,17.64,2.89,1.76,1.754
+BFE99,23 Dec,fresh,6,25.86,4.24,3.13,1.505
+BFE99,23 Dec,fresh,8,45.7,7.49,5.431,1.265
+BFE99,23 Dec,fresh,10,69.07,11.32,8.209,1.086
+BFE99,23 Dec,fresh,12,95.48,15.65,9.44,1.025
+BFE99,23 Dec,discharged,3,5.39,0.88,45.83,0.339
+BFE99,23 Dec,discharged,4,10.55,1.73,50.19,0.299
+BFE99,23 Dec,discharged,5,17.64,2.89,51.14,0.291
+BFE99,23 Dec,discharged,6,25.86,4.24,50.59,0.296
+BFE99,23 Dec,discharged,8,45.7,7.49,48.51,0.314
+BFE99,23 Dec,discharged,10,69.07,11.32,42.41,0.373
+BFE99,23 Dec,discharged,12,95.48,15.65,36.94,0.433
+BFE99,small holder 1,"fresh, room air",3,5.39,0.88,0.09163,3.038
+BFE99,small holder 1,"fresh, room air",5,17.64,2.89,1.301,1.886
+BFE99,small holder 1,"fresh, room air",10,69.07,11.32,5.315,1.275
+BFE99,small holder 2,"fresh, room air",3,5.39,0.88,0.1372,2.863
+BFE99,small holder 2,"fresh, room air",5,17.64,2.89,1.551,1.809
+BFE99,small holder 2,"fresh, room air",10,69.07,11.32,5.823,1.235
+BFE99,small holder 3,"fresh, room air",3,5.39,0.88,0.2188,2.66
+BFE99,small holder 3,"fresh, room air",5,17.64,2.89,2.089,1.68
+BFE99,small holder 3,"fresh, room air",10,69.07,11.32,6.981,1.156
+BFE99,small holder 1,fresh,3,5.39,0.88,0.194,2.712
+BFE99,small holder 1,fresh,5,17.64,2.89,1.945,1.711
+BFE99,small holder 1,fresh,10,69.07,11.32,6.732,1.172
+BFE99,small holder 2,fresh,3,5.39,0.88,0.2544,2.594
+BFE99,small holder 2,fresh,5,17.64,2.89,2.164,1.665
+BFE99,small holder 2,fresh,10,69.07,11.32,8.223,1.085
+BFE99,small holder 3,fresh,3,5.39,0.88,0.2979,2.526
+BFE99,small holder 3,fresh,5,17.64,2.89,2.169,1.664
+BFE99,small holder 3,fresh,10,69.07,11.32,8.369,1.077
+BFE99,small holder 1,discharged,3,5.39,0.88,30.16,0.521
+BFE99,small holder 1,discharged,5,17.64,2.89,35.6,0.449
+BFE99,small holder 1,discharged,10,69.07,11.32,34.89,0.457
+BFE99,small holder 2,discharged,3,5.39,0.88,34.08,0.468
+BFE99,small holder 2,discharged,5,17.64,2.89,40.63,0.391
+BFE99,small holder 2,discharged,10,69.07,11.32,38.13,0.419
+BFE99,small holder 3,discharged,3,5.39,0.88,33.17,0.479
+BFE99,small holder 3,discharged,5,17.64,2.89,39.56,0.403
+BFE99,small holder 3,discharged,10,69.07,11.32,37.51,0.426
+BFE99,piece 4,fresh,3,5.39,0.88,0.114,2.943
+BFE99,piece 4,burst 01,3,5.39,0.88,0.166,2.78
+BFE99,piece 4,burst 02,3,5.39,0.88,0.177,2.752
+BFE99,piece 4,burst 03,3,5.39,0.88,0.263,2.58
+BFE99,piece 4,burst 04,3,5.39,0.88,0.343,2.465
+BFE99,piece 4,burst 05,3,5.39,0.88,1.29,1.889
+BFE99,piece 4,burst 06,3,5.39,0.88,1.58,1.801
+BFE99,piece 4,burst 07,3,5.39,0.88,1.99,1.701
+BFE99,piece 4,burst 08,3,5.39,0.88,3.63,1.44
+BFE99,piece 4,burst 09,3,5.39,0.88,4.16,1.381
+BFE99,piece 4,burst 10,3,5.39,0.88,5.86,1.232
+BFE99,piece 4,fresh,5,17.64,2.89,1.51,1.821
+BFE99,piece 4,burst 01,5,17.64,2.89,1.93,1.714
+BFE99,piece 4,burst 02,5,17.64,2.89,2.2,1.658
+BFE99,piece 4,burst 03,5,17.64,2.89,2.64,1.578
+BFE99,piece 4,burst 04,5,17.64,2.89,3.28,1.484
+BFE99,piece 4,burst 05,5,17.64,2.89,7.04,1.152
+BFE99,piece 4,burst 06,5,17.64,2.89,8.31,1.08
+BFE99,piece 4,burst 07,5,17.64,2.89,8.93,1.049
+BFE99,piece 4,burst 08,5,17.64,2.89,14.4,0.842
+BFE99,piece 4,burst 09,5,17.64,2.89,14.1,0.851
+BFE99,piece 4,burst 10,5,17.64,2.89,16.5,0.783
+BFE99,piece 4,fresh,10,69.07,11.32,6.8,1.167
+BFE99,piece 4,burst 01,10,69.07,11.32,7.49,1.126
+BFE99,piece 4,burst 02,10,69.07,11.32,8.53,1.069
+BFE99,piece 4,burst 03,10,69.07,11.32,9.21,1.036
+BFE99,piece 4,burst 04,10,69.07,11.32,10.4,0.983
+BFE99,piece 4,burst 05,10,69.07,11.32,16.7,0.777
+BFE99,piece 4,burst 06,10,69.07,11.32,17.8,0.75
+BFE99,piece 4,burst 07,10,69.07,11.32,19.8,0.703
+BFE99,piece 4,burst 08,10,69.07,11.32,22.8,0.642
+BFE99,piece 4,burst 09,10,69.07,11.32,21.8,0.662
+BFE99,piece 4,burst 10,10,69.07,11.32,23.7,0.625
+BFE99,two-layer A,fresh,3,5.39,0.88,0.1324,2.878
+BFE99,two-layer A,fresh,5,17.64,2.89,2.175,1.663
+BFE99,two-layer A,fresh,10,69.07,11.32,7.714,1.113
+BFE99,two-layer B,fresh,3,5.39,0.88,0.1419,2.848
+BFE99,two-layer B,fresh,5,17.64,2.89,1.817,1.741
+BFE99,two-layer B,fresh,10,69.07,11.32,7.098,1.149
+BFE99,two-layer A,loaded,3,5.39,0.88,2.104,1.677
+BFE99,two-layer A,loaded,5,17.64,2.89,9.798,1.009
+BFE99,two-layer A,loaded,10,69.07,11.32,19.68,0.706
+BFE99,two-layer B,loaded,3,5.39,0.88,0.484,2.315
+BFE99,two-layer B,loaded,5,17.64,2.89,3.686,1.433
+BFE99,two-layer B,loaded,10,69.07,11.32,11.53,0.938
+BFE99,"PTFE between, front",loaded,3,5.39,0.88,1.776,1.751
+BFE99,"PTFE between, front",loaded,5,17.64,2.89,7.912,1.102
+BFE99,"PTFE between, front",loaded,10,69.07,11.32,18.22,0.74
+BFE99,"PTFE between, back",fresh,3,5.39,0.88,0.1143,2.942
+BFE99,"PTFE between, back",fresh,5,17.64,2.89,1.712,1.766
+BFE99,"PTFE between, back",fresh,10,69.07,11.32,7.264,1.139
+TEDA,loading piece,fresh,6,25.86,6.22,0.05794,3.237
+TEDA,loading piece,fresh,9,56.91,11.75,0.1866,2.729
+TEDA,loading piece,fresh,12,95.48,17.84,0.3801,2.42
+TEDA,IPA piece,fresh,6,25.86,6.22,0.1148,2.94
+TEDA,IPA piece,fresh,9,56.91,11.75,0.4058,2.392
+TEDA,IPA piece,fresh,12,95.48,17.84,0.8108,2.091
+TEDA,2A,fresh,,50,10.59,0.0845,3.073
+TEDA,2A,fresh,,200,32.39,0.644,2.191
+TEDA,2B,fresh,,50,10.59,0.0774,3.111
+TEDA,2B,fresh,,200,32.39,0.633,2.199
+TEDA,2A,443 mg/m2,,50,10.59,0.962,2.017
+TEDA,2A,443 mg/m2,,200,32.39,3.01,1.521
+TEDA,2B,443 mg/m2,,50,10.59,0.102,2.991
+TEDA,2B,443 mg/m2,,200,32.39,0.724,2.14
+TEDA,2A,"1,428 mg/m2",,50,10.59,2.327,1.633
+TEDA,2A,"1,428 mg/m2",,200,32.39,4.92,1.308
+TEDA,2B,"1,428 mg/m2",,50,10.59,0.181,2.742
+TEDA,2B,"1,428 mg/m2",,200,32.39,0.977,2.01

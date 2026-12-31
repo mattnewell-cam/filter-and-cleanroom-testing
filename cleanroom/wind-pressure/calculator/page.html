@@ -1,0 +1,574 @@
+<title>Cleanroom PF Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: instrument panel. Inputs column on the left, verdict + per-option readouts + chart on the right; stacks below 860px. */
+:root {
+  --bg: #f3f5f6;
+  --panel: #ffffff;
+  --ink: #12171b;
+  --ink-2: #4b5761;
+  --muted: #7b8792;
+  --line: #d9dfe3;
+  --accent: #0e6b74;
+  --accent-soft: #dceff0;
+  --wind: #0e6b74;
+  --filt: #9aa6b0;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161a; --panel: #1a2025; --ink: #ecf0f2; --ink-2: #b4bfc7; --muted: #85919a;
+    --line: #2d363d; --accent: #4fb3bb; --accent-soft: #173a3e; --wind: #4fb3bb; --filt: #6c7a85;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161a; --panel: #1a2025; --ink: #ecf0f2; --ink-2: #b4bfc7; --muted: #85919a;
+  --line: #2d363d; --accent: #4fb3bb; --accent-soft: #173a3e; --wind: #4fb3bb; --filt: #6c7a85;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 24px; }
+header h1 { font-family: var(--font-head); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; }
+.grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 16px; min-width: 0; }
+.panel h2 { font-family: var(--font-head); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 0; }
+.field { display: grid; gap: 5px; }
+.field label, .lab { font-size: 13px; font-weight: 500; color: var(--ink); }
+.hint { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+select, input[type=number] { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; min-width: 0; }
+input[type=number] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: 14px; padding: 7px 8px; background: var(--bg); color: var(--ink-2); border: 0; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--panel); font-weight: 600; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.slider { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.val { font-family: var(--font-mono); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 14px 1fr 1fr 28px; gap: 8px; align-items: center; }
+.opt .sw { width: 12px; height: 12px; border-radius: 3px; }
+.opt button, .add { font: inherit; font-size: 13px; background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 6px; cursor: pointer; padding: 5px 0; }
+.add { padding: 6px 10px; justify-self: start; }
+.optHead { display: grid; grid-template-columns: 14px 1fr 1fr 28px; gap: 8px; font-size: 12px; color: var(--muted); }
+details.more summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 500; }
+details.more[open] summary { margin-bottom: 12px; }
+details.more .inner { display: grid; gap: 14px; }
+
+.verdict { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; gap: 4px; }
+.verdict .big { font-family: var(--font-head); font-size: 22px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.verdict .sub { color: var(--ink-2); font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card .top { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.card .top .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.card .pf { font-family: var(--font-mono); font-size: 30px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.card .pf small { font-family: var(--font-body); font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.card .best { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-left: auto; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; background: var(--panel); }
+.bar span { display: block; height: 100%; }
+dl.kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 0; font-size: 13px; }
+dl.kv dt { color: var(--ink-2); }
+dl.kv dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.legendk { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
+.legendk i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.chartbox { position: relative; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+svg .gridl { stroke: var(--line); stroke-width: 1; }
+svg .axl { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); min-width: 170px; }
+.tip b { font-family: var(--font-mono); font-weight: 500; }
+.tip .r { display: flex; justify-content: space-between; gap: 12px; }
+.tip .r span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.how { display: grid; gap: 10px; color: var(--ink-2); font-size: 14px; }
+.how ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; }
+.how code, .mono { font-family: var(--font-mono); font-size: 13px; color: var(--ink); }
+.how p { margin: 0; max-width: 80ch; }
+.how a { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .bar span { transition: width .2s ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Cleanroom PF Calculator</h1>
+    <p>Add more filtration or increase the positive pressure?</p>
+  </header>
+
+  <div class="grid">
+    <form class="panel" id="inputs" autocomplete="off">
+      <div class="field">
+        <span class="lab" id="unitsLab">Units</span>
+        <div class="seg" role="group" aria-labelledby="unitsLab">
+          <button type="button" data-sys="metric" aria-pressed="true">Metric</button>
+          <button type="button" data-sys="imperial" aria-pressed="false">Imperial</button>
+        </div>
+      </div>
+      <h2>House and room</h2>
+      <div class="field">
+        <label for="loc">Location</label>
+        <select id="loc"></select>
+      </div>
+      <div class="field">
+        <label for="season">Period averaged over</label>
+        <select id="season">
+          <option value="year">Whole year</option>
+          <option value="winter">Winter (Dec–Feb)</option>
+          <option value="spring">Spring (Mar–May)</option>
+          <option value="summer">Summer (Jun–Aug)</option>
+          <option value="autumn">Autumn (Sep–Nov)</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="lab" id="modeLab">Pressurising</span>
+        <div class="seg" role="group" aria-labelledby="modeLab">
+          <button type="button" id="modeRoom" aria-pressed="true">One room</button>
+          <button type="button" id="modeHouse" aria-pressed="false">Whole house</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="shel">Surroundings</label>
+        <select id="shel">
+          <option value="exposed">Rural, open ground</option>
+          <option value="subiso">Suburb, no close neighbours</option>
+          <option value="suburban" selected>Suburb, neighbours about half house height</option>
+          <option value="sheltered">Dense, neighbours as tall as the house</option>
+        </select>
+      </div>
+      <div class="field roomonly">
+        <label for="orient">Room's outside wall faces</label>
+        <select id="orient">
+          <option value="avg" selected>Don't know (average of all directions)</option>
+          <option value="worst">Worst direction for this location</option>
+          <option value="0">North</option><option value="1">Northeast</option><option value="2">East</option><option value="3">Southeast</option>
+          <option value="4">South</option><option value="5">Southwest</option><option value="6">West</option><option value="7">Northwest</option>
+        </select>
+      </div>
+      <div class="field roomonly">
+        <label for="phi">Share of the room's leaks in the outside wall</label>
+        <div class="slider"><input type="range" id="phi" min="1" max="99" step="1" value="50"><span class="val" id="phiV">50%</span></div>
+        <span class="hint">The rest leak into the house (door, inside walls, floor, ceiling). Door not taped: about 15–35%. Door taped: about 50%. Inside walls and ceiling sealed too: 75–90%. Outside wall and window sealed hard: below 10%.</span>
+      </div>
+      <div class="field roomonly">
+        <label for="fan">Fan</label>
+        <select id="fan">
+          <option value="0">Constant flow (vacuum cleaner, high-pressure blower)</option>
+          <option value="1">Centrifugal fan, straight-line curve (inline duct fan, blower)</option>
+          <option value="2">Axial fan, sagging curve (box fan, PC fan)</option>
+        </select>
+        <span class="hint" id="fanHint"></span>
+      </div>
+
+      <h2>Options to compare</h2>
+      <div class="opts">
+        <div class="optHead"><span></span><span>Overpressure (Pa)</span><span>Filter efficiency (%)</span><span></span></div>
+        <div id="optRows" class="opts"></div>
+        <button type="button" class="add" id="addOpt">Add option</button>
+      </div>
+
+      <details class="more" id="moreBox">
+        <summary>Room leakage, purifier and deposition</summary>
+        <div class="inner">
+          <div class="field">
+            <span class="lab">One measured point of your leakage</span>
+            <div class="row2">
+              <div class="field"><label for="qref" class="hint">Fan flow (<span data-imp="CFM">m³/h</span>)</label><input type="number" id="qref" value="72" min="0.1" step="1"></div>
+              <div class="field"><label for="pref" class="hint">Gave pressure (Pa)</label><input type="number" id="pref" value="50" min="0.5" step="0.5"></div>
+            </div>
+            <span class="hint">Sets the fan flow needed to hold each overpressure through the room's leaks, Q ∝ Δp<sup>0.65</sup>. Only changes the protection factor if a purifier or deposition is set. <span data-imp="Default: a sealed bedroom measured at 42 CFM at 50 Pa (5.6 in² effective leak area), which is 9.5 CFM at 5 Pa.">Default: a sealed bedroom measured at 72 m³/h at 50 Pa (36 cm² effective leak area), which is 16 m³/h at 5 Pa.</span></span>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="vol">Volume (<span data-imp="ft³">m³</span>)</label><input type="number" id="vol" value="30" min="1" step="1"></div>
+            <div class="field"><label for="cadr">Purifier CADR (<span data-imp="CFM">m³/h</span>)</label><input type="number" id="cadr" value="0" min="0" step="10"></div>
+          </div>
+          <div class="field"><label for="kdep">Deposition (per hour)</label><input type="number" id="kdep" value="0" min="0" step="0.05"><span class="hint">About 0.1–0.5 h⁻¹ for 1 µm particles in rooms. 0 is the conservative choice.</span></div>
+        </div>
+      </details>
+    </form>
+
+    <section style="display:grid; gap:16px; min-width:0">
+      <div class="verdict" aria-live="polite">
+        <div class="big" id="vBig"></div>
+        <div class="sub" id="vSub"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="panel">
+        <h2>Protection factor against overpressure</h2>
+        <div class="legendk" id="legend"></div>
+        <div class="chartbox" id="chartbox">
+          <svg id="chart" viewBox="0 0 640 360" role="img" aria-label="Total protection factor against overpressure for each filter efficiency"></svg>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <span class="hint" id="chartNote"></span>
+      </div>
+      <div class="panel roomonly" id="phiPanel">
+        <h2>Protection factor against share of leaks in the outside wall</h2>
+        <div class="legendk" id="legend2"></div>
+        <div class="chartbox" id="chartbox2">
+          <svg id="chart2" viewBox="0 0 640 360" role="img" aria-label="Total protection factor against the share of the room's leaks that are in the outside wall, for each option"></svg>
+          <div class="tip" id="tip2" hidden></div>
+        </div>
+        <span class="hint" id="chartNote2"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel how">
+    <h2>How it is calculated</h2>
+    <p>Weather comes from 5 years of hourly records (2019–2023) at the airports of the 60 largest US metros. For every record (2-minute mean wind speed and direction at <span data-imp="10 m (33 ft)">10 m</span>, and outdoor temperature) the model works out how much unfiltered air gets in, as a fraction <span class="mono">f</span> of the fan's filtered flow, and averages <span class="mono">f</span> over the period.</p>
+    <ol>
+      <li>Airport wind is converted to wind at <span data-imp="6 m (20 ft)">6 m</span> in the chosen terrain (×0.93 open, ×0.64 suburban; <a href="https://handbook.ashrae.org/Handbooks/F17/SI/f17_ch24/f17_ch24_si.aspx">ASHRAE Fundamentals ch. 24</a>).</li>
+      <li>Each wall's pressure is <span class="mono">Cp(angle) × ½ρU²</span>, with Cp for the surroundings from <a href="https://aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN44%20NUMERICAL%20DATA%20FOR%20AIR%20INFILTRATION.PDF">AIVC Technical Note 44</a>. Gusts add a random part with rms 0.2–0.5 × ½ρU² (<a href="https://par.nsf.gov/servlets/purl/10492024">An &amp; Jung 2023</a>), independent for each wall and the roof.</li>
+      <li>The rest of the house settles at the pressure that balances its own leaks (walls 60%, ceiling 25%, floor 15%), including stack effect from the indoor–outdoor temperature difference.</li>
+      <li>The fan draws outdoor air through the room's outside wall and pushes it through the filter into the room. Its calm-weather flow is what holds the chosen overpressure. A constant-flow fan keeps that flow whatever happens. A centrifugal or axial fan follows its curve, <span class="mono">P<sub>fan</sub> = P<sub>max</sub>(1 − Q/Q<sub>free</sub>)<sup>k</sup></span> with k = 1 or 2, sized to run at half its maximum pressure in calm weather. Its flow rises when wind pushes on its intake and falls when the room's pressure rises against it. The filter's pressure drop scales with flow. The fan's air leaves through the outside-wall leaks and the house-side leaks, with <span class="mono">Q = C·Δp<sup>0.65</sup></span> for each. The room pressure is solved for each gust. Air comes in wherever the outside is at higher pressure than the room. House air counts as outdoor air. The whole-house case uses a constant-flow fan.</li>
+      <li>Room concentration / outdoor = <span class="mono">(P<sub>filter</sub> + f) / (1 + f + (CADR + k·V)/Q)</span>. Protection factor is its inverse.</li>
+    </ol>
+    <p>A room with a fixed-flow fan rises in pressure when wind pushes on its outside wall. If a share φ of the leaks is in that wall, nothing gets in through it until the wall is <span class="mono">(1−φ)<sup>−1/0.65</sup></span> times the calm overpressure above the house interior: 1.0× at φ = 1%, 2.9× at 50%, 34× at 90%. But the amount that gets in once that happens scales with φ. So infiltration peaks at a middle share and falls toward both ends: a hardened outside wall (small φ) lets little in because it has few leaks, and a room whose leaks are almost all in the outside wall (large φ) rides up and down with that wall. Near the ends, effects the model leaves out (pressure differences inside the house, pressure varying along the wall, gusts faster than about 1 s) will set the real limit. A whole house gets far less of the riding-up effect, so it needs about three times the overpressure of a room. Not included: fans whose flow falls as room pressure rises, door openings, leaks on the suction side of the fan, and the wind on the fan's own intake. No one has measured this under real wind at PF 1000. The only direct test (<a href="https://stacks.cdc.gov/view/cdc/220426">NIOSH, Heitbrink et al. 2000</a>) is consistent with the model. Weather data: <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database">NOAA Integrated Surface Database</a> (ISD-lite), 2019–2023. Flow exponent 0.65 (<a href="https://eta-publications.lbl.gov/sites/default/files/chan_analysis_of_air_leakage.pdf">Chan et al. 2013</a>).</p>
+  </section>
+</div>
+
+<script id="model" type="application/json">__MODEL__</script>
+<script>
+(() => {
+const M = JSON.parse(document.getElementById('model').textContent);
+const PMS = M.pms, PHIS = M.phis, ST = M.stations, NEXP = 0.65;
+const NPM = PMS.length, NPHI = PHIS.length, NST = ST.length, NSH = M.shelters.length, NOR = 8;
+const SEA = Object.fromEntries(M.seasons.map((s, i) => [s, i]));
+const SHE = Object.fromEntries(M.shelters.map((s, i) => [s, i]));
+function dec(s) {
+  const bin = atob(s), n = bin.length >> 1, a = new Uint16Array(n);
+  for (let i = 0; i < n; i++) a[i] = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+  return a;
+}
+// stored u = (1 - log10 f) * 1000; 65535 = the fan cannot hold that overpressure.
+// Room tables come per season and surroundings from data/<season>-<shelter>.json,
+// layout [station][fan][phi][orient][pm]. House tables are inline.
+const FANS = M.fans, NFAN = FANS.length;
+const HOUSE = dec(M.houseB64);
+const ROOMS = {}, pending = {};
+const lg10 = u => 1 - u / 1000;
+function loadRoom(key) {
+  if (ROOMS[key] || pending[key]) return;
+  pending[key] = fetch('data/' + key + '.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { ROOMS[key] = dec(j.room); delete pending[key]; update(); })
+    .catch(() => { delete pending[key]; $('vBig').textContent = 'The weather data did not load. Reload the page to try again.'; $('vSub').textContent = ''; });
+}
+// largest tabulated overpressure each fan can hold (its calm operating pressure is P0/2)
+const fanMax = FANS.map(f => f.K === 0 ? PMS[NPM - 1] : PMS.filter(p => p < 0.95 * f.P0 / 2).pop());
+const $ = id => document.getElementById(id);
+const SER = ['--s1', '--s2', '--s3', '--s4'];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const letter = k => 'ABCD'[k];
+
+// ---------- location list
+const locSel = $('loc');
+const regions = ['Northeast', 'Midwest', 'South', 'West'];
+const og1 = document.createElement('optgroup'); og1.label = 'Regions (population-weighted)';
+[['region:US', 'United States, all 60 metros'], ...regions.map(r => ['region:' + r, r])].forEach(([v, t]) => og1.append(new Option(t, v)));
+const og2 = document.createElement('optgroup'); og2.label = 'Metros (airport)';
+ST.map((s, i) => [s, i]).sort((a, b) => a[0].Name.localeCompare(b[0].Name))
+  .forEach(([s, i]) => og2.append(new Option(`${s.Name} (${s.ICAO})`, 'st:' + i)));
+locSel.append(og1, og2);
+locSel.value = 'region:Midwest';
+
+// ---------- state
+let mode = 'room';
+let options = [{ pm: 5, eff: 99.9 }, { pm: 10, eff: 99.7 }];
+
+function renderOptRows() {
+  const box = $('optRows'); box.innerHTML = '';
+  options.forEach((o, k) => {
+    const row = document.createElement('div'); row.className = 'opt';
+    row.innerHTML = `<span class="sw" style="background:var(${SER[k]})"></span>
+      <input type="number" id="pm${k}" aria-label="Option ${letter(k)} overpressure in pascals" min="1" max="100" step="0.5" value="${o.pm}">
+      <input type="number" id="eff${k}" aria-label="Option ${letter(k)} filter efficiency in percent" min="0" max="99.9999" step="0.01" value="${o.eff}">
+      <button type="button" aria-label="Remove option ${letter(k)}" ${options.length < 2 ? 'disabled' : ''}>×</button>`;
+    row.querySelector(`#pm${k}`).addEventListener('input', e => { o.pm = +e.target.value; update(); });
+    row.querySelector(`#eff${k}`).addEventListener('input', e => { o.eff = +e.target.value; update(); });
+    row.querySelector('button').addEventListener('click', () => { options.splice(k, 1); renderOptRows(); update(); });
+    box.append(row);
+  });
+  $('addOpt').hidden = options.length >= 4;
+}
+$('addOpt').addEventListener('click', () => { const l = options[options.length - 1]; options.push({ pm: Math.min(100, l.pm * 2), eff: l.eff }); renderOptRows(); update(); });
+
+function setMode(m) {
+  mode = m;
+  $('modeRoom').setAttribute('aria-pressed', m === 'room');
+  $('modeHouse').setAttribute('aria-pressed', m === 'house');
+  document.querySelectorAll('.roomonly').forEach(e => e.hidden = m !== 'room');
+  update();
+}
+$('modeRoom').addEventListener('click', () => setMode('room'));
+$('modeHouse').addEventListener('click', () => setMode('house'));
+['loc', 'season', 'shel', 'orient', 'phi', 'fan', 'pref', 'kdep'].forEach(id => $(id).addEventListener('input', update));
+
+// ---------- units: the model works in m³/h and m³; imperial shows CFM and ft³. Pressure stays in Pa.
+let IMP = false;
+const CFM = 1.699008;   // m³/h per CFM (28.3168 L/ft³ × 60 / 1000)
+const SI = { qref: 72, vol: 30, cadr: 0 };   // typed values held in m³/h and m³
+const UF = { qref: () => IMP ? CFM : 1, vol: () => IMP ? 0.0283168 : 1, cadr: () => IMP ? CFM : 1 };
+const USTEP = { qref: [1, 1], vol: [1, 10], cadr: [10, 5] };   // [metric, imperial]
+const fFlow = q => { const v = q / (IMP ? CFM : 1); return `${v < 10 ? v.toFixed(1) : Math.round(v)} ${IMP ? 'CFM' : 'm³/h'}`; };
+Object.keys(SI).forEach(id => $(id).addEventListener('input', () => { SI[id] = parseFloat($(id).value) * UF[id](); update(); }));
+function setSystem(sys) {
+  IMP = sys === 'imperial';
+  document.querySelectorAll('[data-sys]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sys === sys));
+  document.querySelectorAll('[data-imp]').forEach(e => { if (e.dataset.met == null) e.dataset.met = e.textContent; e.textContent = IMP ? e.dataset.imp : e.dataset.met; });
+  Object.keys(SI).forEach(id => {
+    const e = $(id); e.step = USTEP[id][+IMP];
+    if (Number.isFinite(SI[id])) e.value = +(SI[id] / UF[id]()).toFixed(id === 'vol' && IMP ? 0 : 1);
+  });
+  try { localStorage.setItem('units', sys); } catch (e) {}
+}
+document.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => { setSystem(b.dataset.sys); update(); }));
+
+// ---------- model lookup
+// Overpressure: log f linear in log Pm. Leak share: log f linear in logit(share),
+// which matches f ~ share near 0 and f ~ (1 - share) near 1.
+const LP = PMS.map(Math.log);
+const logit = p => Math.log(p / (1 - p));
+const LGP = PHIS.map(logit);
+function pmBr(pm) {
+  const x = Math.log(clamp(pm, PMS[0], PMS[NPM - 1]));
+  let i = 0; while (i < NPM - 2 && x > LP[i + 1]) i++;
+  return [i, (x - LP[i]) / (LP[i + 1] - LP[i])];
+}
+function phiBr(phi) {
+  const x = logit(clamp(phi, PHIS[0], PHIS[NPHI - 1]));
+  let j = 0; while (j < NPHI - 2 && x > LGP[j + 1]) j++;
+  return [j, clamp((x - LGP[j]) / (LGP[j + 1] - LGP[j]), 0, 1)];
+}
+const lv = (arr, base, i, t) => {
+  const ua = arr[base + i], ub = arr[base + i + 1];
+  if (ua === 65535 || ub === 65535) return NaN;
+  const a = lg10(ua), b = lg10(ub); return a + (b - a) * t;
+};
+function stationsFor(loc) {
+  if (loc.startsWith('st:')) return [+loc.slice(3)];
+  const r = loc.slice(7);
+  return ST.map((s, i) => i).filter(i => r === 'US' || ST[i].Region === r);
+}
+// time-averaged inflow / supply at one station
+function fStation(i, c, pm, phi) {
+  const [pi, pt] = pmBr(pm);
+  const sb = SEA[c.season] * NSH + SHE[c.shel];
+  if (c.mode === 'house') return Math.pow(10, lv(HOUSE, (sb * NST + i) * NPM, pi, pt));
+  const R = ROOMS[c.season + '-' + c.shel];
+  const [j, t] = phiBr(phi);
+  const b0 = ((i * NFAN + c.fan) * NPHI + j) * NOR * NPM, b1 = b0 + NOR * NPM;
+  const fo = o => { const a = lv(R, b0 + o * NPM, pi, pt), b = lv(R, b1 + o * NPM, pi, pt); return Math.pow(10, a + (b - a) * t); };
+  if (c.orient === 'avg') { let s = 0; for (let o = 0; o < NOR; o++) s += fo(o); return s / NOR; }
+  if (c.orient === 'worst') { let m = 0; for (let o = 0; o < NOR; o++) m = Math.max(m, fo(o)); return m; }
+  return fo(+c.orient);
+}
+function fInf(c, pm, phi = c.phi) {
+  let s = 0, w = 0;
+  for (const i of c.idx) { const p = ST[i].Pop; s += p * fStation(i, c, pm, phi); w += p; }
+  const f = s / w;
+  return f < 1e-11 ? 0 : f;
+}
+function readCfg() {
+  return {
+    mode, season: $('season').value, shel: $('shel').value, orient: $('orient').value,
+    fan: mode === 'room' ? +$('fan').value : 0,
+    phi: +$('phi').value / 100, idx: stationsFor($('loc').value),
+    qref: SI.qref || 72, pref: +$('pref').value || 50,
+    vol: SI.vol || 0, cadr: SI.cadr || 0, kdep: +$('kdep').value || 0,
+  };
+}
+function evalOpt(c, pm, eff, phi = c.phi) {
+  const f = fInf(c, pm, phi);
+  const Pf = Math.max(0, 1 - eff / 100);
+  const Q = c.qref * Math.pow(pm / c.pref, NEXP); // m3/h
+  const extra = (c.cadr + c.kdep * c.vol) / Q;
+  if (isNaN(f)) return { f, Pf, Q, pf: NaN, bad: true };
+  const conc = (Pf + f) / (1 + f + extra);
+  return { f, Pf, Q, pf: conc > 0 ? 1 / conc : Infinity };
+}
+function pmForInf(c, target) {
+  const top = fanMax[c.fan];
+  if (!(fInf(c, top) <= target)) return null;
+  if (fInf(c, 1) <= target) return 1;
+  let lo = 0, hi = Math.log(top);
+  for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (fInf(c, Math.exp(m)) > target) lo = m; else hi = m; }
+  return Math.exp(hi);
+}
+
+// ---------- formatting
+const fmtPF = v => Number.isNaN(v) ? '–' : !isFinite(v) ? '∞' : v >= 1e6 ? v.toExponential(1).replace('e+', '×10^') : v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toPrecision(3);
+const fmtPct = v => v === 0 ? '0' : v >= 1e-7 ? (v * 100).toPrecision(2) + '%' : '<0.00001%';
+
+// ---------- render
+const FAN_HINT = [
+  'Flow stays the same whatever the room pressure, as from a vacuum cleaner or any fan whose maximum pressure is far above the room’s.',
+  'Straight-line curve, maximum pressure 300 Pa. In calm weather it runs at half that, 150 Pa; the filter takes whatever the room’s overpressure leaves.',
+  'Sagging curve, maximum pressure 40 Pa. In calm weather it runs at half that, 20 Pa; the filter takes whatever the room’s overpressure leaves. It can hold about 15 Pa at most.',
+];
+function update() {
+  $('phiV').textContent = $('phi').value + '%';
+  $('fanHint').textContent = FAN_HINT[+$('fan').value] + ' The fan draws outdoor air through the room’s outside wall, so wind on that wall also acts on its intake.';
+  const c = readCfg();
+  if (mode === 'room') {
+    const key = c.season + '-' + c.shel;
+    if (!ROOMS[key]) { $('vBig').textContent = 'Loading weather data…'; $('vSub').textContent = ''; loadRoom(key); return; }
+  }
+  const res = options.map(o => evalOpt(c, o.pm, o.eff));
+  const ok = res.map((r, k) => [r, k]).filter(([r]) => !r.bad);
+  let best = ok.length ? ok[0][1] : 0; ok.forEach(([r, k]) => { if (r.pf > res[best].pf) best = k; });
+  const sorted = ok.sort((a, b) => b[0].pf - a[0].pf);
+  const where = $('loc').selectedOptions[0].text.replace(/ \(.*\)$/, '');
+  const badTxt = res.map((r, k) => r.bad ? ` Option ${letter(k)}: this fan cannot hold ${options[k].pm} Pa.` : '').join('');
+  if (sorted.length > 1) {
+    const ratio = sorted[0][0].pf / sorted[1][0].pf;
+    $('vBig').textContent = (ratio < 1.05
+      ? `Options ${letter(sorted[0][1])} and ${letter(sorted[1][1])} give about the same protection.`
+      : `Option ${letter(best)} (${options[best].pm} Pa, ${options[best].eff}%) protects ${ratio.toFixed(ratio < 3 ? 2 : 1)}× better than option ${letter(sorted[1][1])}.`) + badTxt;
+  } else if (sorted.length === 1) {
+    $('vBig').textContent = `Protection factor ${fmtPF(sorted[0][0].pf)}.` + badTxt;
+  } else {
+    $('vBig').textContent = `This fan cannot hold ${options.length > 1 ? 'any of these overpressures' : 'this overpressure'}.`;
+  }
+  const p1000 = pmForInf(c, 1e-3);
+  $('vSub').textContent = `${where}, ${$('season').selectedOptions[0].text.toLowerCase()}, ${mode === 'room' ? 'one room, ' + $('phi').value + '% of leaks in the outside wall, ' + $('fan').selectedOptions[0].text.replace(/ \(.*\)$/, '').replace(/,.*$/, '').toLowerCase() : 'whole house, constant-flow fan'}. ` +
+    (p1000 === null ? `Wind infiltration stays above 0.1% of the supply even at ${fanMax[c.fan]} Pa.` : `Wind alone falls to 0.1% of the supply (PF 1,000) at ${p1000 < 1.05 ? '1 Pa or less' : p1000.toFixed(1) + ' Pa'}.`);
+
+  const cards = $('cards'); cards.innerHTML = '';
+  res.forEach((r, k) => {
+    const el = document.createElement('div'); el.className = 'card';
+    if (r.bad) {
+      el.innerHTML = `
+      <div class="top"><span class="sw" style="background:var(${SER[k]})"></span>Option ${letter(k)} · ${options[k].pm} Pa, ${options[k].eff}%</div>
+      <div class="pf">–<small>not reachable</small></div>
+      <p class="hint" style="margin:0">This fan makes ${FANS[c.fan].P0 / 2} Pa at its calm operating point, so it can hold about ${fanMax[c.fan]} Pa at most.</p>`;
+      cards.append(el);
+      return;
+    }
+    const tot = r.Pf + r.f;
+    const wShare = tot > 0 ? r.f / tot : 0;
+    const filtDp = c.fan > 0 ? `<dt>Filter pressure drop</dt><dd>${Math.round(FANS[c.fan].P0 / 2 - options[k].pm)} Pa</dd>` : '';
+    el.innerHTML = `
+      <div class="top"><span class="sw" style="background:var(${SER[k]})"></span>Option ${letter(k)} · ${options[k].pm} Pa, ${options[k].eff}%${k === best && options.length > 1 ? '<span class="best">Best</span>' : ''}</div>
+      <div class="pf">${fmtPF(r.pf)}<small>PF</small></div>
+      <div class="bar" aria-hidden="true"><span style="width:${(100 * (1 - wShare)).toFixed(1)}%;background:var(--filt)"></span><span style="width:${(100 * wShare).toFixed(1)}%;background:var(--wind)"></span></div>
+      <dl class="kv">
+        <dt>Through the filter</dt><dd>${fmtPct(r.Pf)}</dd>
+        <dt>Wind infiltration</dt><dd>${fmtPct(r.f)}</dd>
+        <dt>Share from wind</dt><dd>${Math.round(wShare * 100)}%</dd>
+        <dt>Fan flow</dt><dd>${fFlow(r.Q)}</dd>
+        ${filtDp}
+      </dl>`;
+    cards.append(el);
+  });
+  const leg = document.createElement('div'); leg.className = 'legendk';
+  leg.innerHTML = '<span><i style="background:var(--filt)"></i>through the filter</span><span><i style="background:var(--wind)"></i>wind infiltration</span><span style="color:var(--muted)">(percent of the filtered supply)</span>';
+  cards.append(leg); leg.style.gridColumn = '1 / -1';
+
+  // chart 1: PF against overpressure
+  const xs1 = []; for (let k = 0; k <= 80; k++) xs1.push(Math.exp(Math.log(100) * k / 80));
+  plot({
+    svg: $('chart'), box: $('chartbox'), tip: $('tip'),
+    xs: xs1, xmin: 1, xmax: 100, xlog: true, xticks: [1, 2, 5, 10, 20, 50, 100], xfmt: v => v,
+    xlabel: 'Overpressure in calm weather (Pa)',
+    series: options.map((o, k) => ({ color: `var(${SER[k]})`, ys: xs1.map(p => evalOpt(c, p, o.eff).pf) }))
+      .concat([{ color: 'var(--ink-2)', dash: true, ys: xs1.map(p => { const f = fInf(c, p); return Number.isNaN(f) ? NaN : f > 0 ? 1 / f : Infinity; }) }]),
+    markers: res.map((r, k) => ({ x: options[k].pm, y: r.pf, color: `var(${SER[k]})` })),
+    hover: x => `<div class="r"><span>Overpressure</span><span>${x.toFixed(1)} Pa</span></div>` +
+      options.map((o, k) => `<div class="r"><span>${letter(k)}: filter ${o.eff}%</span><span>${fmtPF(evalOpt(c, x, o.eff).pf)}</span></div>`).join('') +
+      `<div class="r"><span>Wind only</span><span>${(f => Number.isNaN(f) ? '–' : f > 0 ? fmtPF(1 / f) : '∞')(fInf(c, x))}</span></div>`,
+  });
+  $('legend').innerHTML = options.map((o, k) => `<span><i style="background:var(${SER[k]})"></i>${letter(k)}: filter ${o.eff}%</span>`).join('') +
+    '<span><i style="background:none;border-top:2px dashed var(--ink-2);height:0;border-radius:0;width:14px"></i>wind only (perfect filter)</span>';
+  $('chartNote').textContent = 'Each line is the total protection factor if you kept that filter and changed the overpressure. Dots are your options. The dashed line is the limit set by wind infiltration alone.';
+
+  // chart 2: PF against share of leaks in the outside wall (room only)
+  if (mode === 'room') {
+    const xs2 = []; for (let k = 1; k <= 99; k++) xs2.push(k);
+    plot({
+      svg: $('chart2'), box: $('chartbox2'), tip: $('tip2'),
+      xs: xs2, xmin: 0, xmax: 100, xlog: false, xticks: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], xfmt: v => v + '%',
+      xlabel: "Share of the room's leaks in the outside wall",
+      series: options.map((o, k) => ({ color: `var(${SER[k]})`, ys: xs2.map(s => evalOpt(c, o.pm, o.eff, s / 100).pf) })),
+      markers: res.map((r, k) => ({ x: +$('phi').value, y: r.pf, color: `var(${SER[k]})` })),
+      hover: x => {
+        const s = clamp(Math.round(x), 1, 99);
+        return `<div class="r"><span>Outside-wall share</span><span>${s}%</span></div>` +
+          options.map((o, k) => `<div class="r"><span>${letter(k)}: ${o.pm} Pa, ${o.eff}%</span><span>${fmtPF(evalOpt(c, o.pm, o.eff, s / 100).pf)}</span></div>`).join('');
+      },
+    });
+    $('legend2').innerHTML = options.map((o, k) => `<span><i style="background:var(${SER[k]})"></i>${letter(k)}: ${o.pm} Pa, filter ${o.eff}%</span>`).join('');
+    // where wind infiltration peaks, at option A's overpressure
+    let worst = 1, fw = -1;
+    for (const s of xs2) { const f = fInf(c, options[0].pm, s / 100); if (f > fw) { fw = f; worst = s; } }
+    $('chartNote2').textContent = `At option A's ${options[0].pm} Pa, wind gets in most when about ${worst}% of the leaks are in the outside wall. Moving the share away from that in either direction lets in less: below it the outside wall has fewer leaks, above it the room rides up and down with the outside wall. Dots are the share set above.`;
+  }
+}
+
+// ---------- chart drawing (log y; x log or linear)
+function plot(o) {
+  const W = 640, H = 360, ml = 58, mr = 18, mt = 14, mb = 44;
+  const xt = x => o.xlog ? Math.log(x / o.xmin) / Math.log(o.xmax / o.xmin) : (x - o.xmin) / (o.xmax - o.xmin);
+  const X = x => ml + (W - ml - mr) * xt(x);
+  const Xinv = px => { const t = (px - ml) / (W - ml - mr); return o.xlog ? o.xmin * Math.pow(o.xmax / o.xmin, t) : o.xmin + t * (o.xmax - o.xmin); };
+  let ymin = Infinity, ymax = 0;
+  o.series.filter(s => !s.dash).forEach(s => s.ys.forEach(v => { if (isFinite(v)) { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); } }));
+  ymin = Math.max(1, Math.pow(10, Math.floor(Math.log10(ymin))));
+  ymax = Math.pow(10, Math.ceil(Math.log10(ymax * 3)));
+  if (ymax / ymin < 100) ymax = ymin * 100;
+  const ly0 = Math.log10(ymin), ly1 = Math.log10(ymax);
+  const Yr = v => mt + (H - mt - mb) * (1 - (Math.log10(v) - ly0) / (ly1 - ly0));
+  const Y = v => Yr(clamp(v, ymin, ymax));
+  let g = '';
+  for (let d = ly0; d <= ly1 + 1e-9; d++) {
+    const v = Math.pow(10, d), y = Y(v);
+    g += `<line class="gridl" x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}"/><text x="${ml - 8}" y="${y + 4}" text-anchor="end">${v >= 1e6 ? '1e' + d : v.toLocaleString('en-US')}</text>`;
+  }
+  o.xticks.forEach(p => { const x = X(p); g += `<line class="gridl" x1="${x}" x2="${x}" y1="${mt}" y2="${H - mb}"/><text x="${x}" y="${H - mb + 16}" text-anchor="middle">${o.xfmt(p)}</text>`; });
+  g += `<text class="axl" x="${(ml + W - mr) / 2}" y="${H - 6}" text-anchor="middle">${o.xlabel}</text>`;
+  g += `<text class="axl" transform="translate(14 ${(mt + H - mb) / 2}) rotate(-90)" text-anchor="middle">Protection factor</text>`;
+  const cid = o.svg.id + 'clip';
+  g += `<clipPath id="${cid}"><rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}"/></clipPath><g clip-path="url(#${cid})">`;
+  // NaN = unreachable overpressure: break the line there
+  const path = ys => { let d = '', pen = false; ys.forEach((v, k) => {
+    if (Number.isNaN(v)) { pen = false; return; }
+    d += `${pen ? 'L' : 'M'}${X(o.xs[k]).toFixed(1)} ${Yr(isFinite(v) ? Math.min(v, ymax * 1e3) : ymax * 1e3).toFixed(1)}`; pen = true;
+  }); return d || 'M0 0'; };
+  o.series.forEach(s => { g += `<path d="${path(s.ys)}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 1.5 : 2}"${s.dash ? ' stroke-dasharray="5 4"' : ''}/>`; });
+  g += `</g>`;
+  o.markers.filter(m => !Number.isNaN(m.y)).forEach(m => { g += `<circle cx="${X(m.x)}" cy="${Y(m.y)}" r="5" fill="${m.color}" stroke="var(--panel)" stroke-width="2"/>`; });
+  g += `<line class="xh" x1="0" x2="0" y1="${mt}" y2="${H - mb}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  o.svg.innerHTML = g;
+  o.svg.onmousemove = e => {
+    const r = o.svg.getBoundingClientRect();
+    const sx = (e.clientX - r.left) * W / r.width;
+    const xh = o.svg.querySelector('.xh');
+    if (sx < ml || sx > W - mr) { o.tip.hidden = true; xh.setAttribute('visibility', 'hidden'); return; }
+    xh.setAttribute('x1', sx); xh.setAttribute('x2', sx); xh.setAttribute('visibility', 'visible');
+    o.tip.innerHTML = o.hover(Xinv(sx));
+    o.tip.hidden = false;
+    const bx = o.box.getBoundingClientRect();
+    let left = e.clientX - bx.left + 14; if (left + 210 > bx.width) left = e.clientX - bx.left - 220;
+    o.tip.style.left = Math.max(0, left) + 'px'; o.tip.style.top = Math.max(0, e.clientY - bx.top - 20) + 'px';
+  };
+  o.svg.onmouseleave = () => { o.tip.hidden = true; const xh = o.svg.querySelector('.xh'); if (xh) xh.setAttribute('visibility', 'hidden'); };
+}
+
+renderOptRows();
+let sys0 = null;
+try { sys0 = localStorage.getItem('units'); } catch (e) {}
+setSystem(sys0 === 'imperial' ? 'imperial' : 'metric');
+setMode('room');
+})();
+</script>

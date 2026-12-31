@@ -1,0 +1,9 @@
+scenario,metric,p10,p50,p90,max_station
+room_sub,Pm_PF1000_avgorient,3.64,5.17,7.59,Buffalo
+room_sub,Pm_PF1000_worstorient,4.51,7.33,10.1,Buffalo
+room_sub,Pm_PF100_avgorient,1.65,2.36,3.63,Buffalo
+room_sub,popweighted_PF,1Pa:13.72,2Pa:55.53,3Pa:144.2,4Pa:310.5,5Pa:600.5,7Pa:1870,10Pa:8041,15Pa:6.228e+04,20Pa:3.612e+05,25Pa:1.733e+06,30Pa:7.244e+06,40Pa:1.069e+08,50Pa:1.751e+09,75Pa:9.258e+12,100Pa:1.263e+18
+house_sub,Pm_PF1000_avgorient,10.5,14.4,21.6,Buffalo
+house_sub,Pm_PF1000_worstorient,12,16.4,24.8,Buffalo
+house_sub,Pm_PF100_avgorient,4.54,6.29,9.87,Buffalo
+house_sub,popweighted_PF,1Pa:2.933,2Pa:8.063,3Pa:17.4,4Pa:31.34,5Pa:49.94,7Pa:103.7,10Pa:243.1,15Pa:742,20Pa:1904,25Pa:4466,30Pa:9766,40Pa:3.991e+04,50Pa:1.409e+05,75Pa:2.076e+06,100Pa:2.042e+07

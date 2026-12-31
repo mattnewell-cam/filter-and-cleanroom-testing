@@ -1,0 +1,17 @@
+time,stage,where,volts,c03,c05,c10,pm25
+18:34:30,fresh,outlet,7,191,72,0,0.0
+18:34:38,fresh,outlet,7,240,26,0,0.0
+18:34:45,fresh,outlet,7,51,0,0,0.0
+18:34:54,fresh,outlet,7,201,50,0,0.0
+18:35:02,fresh,outlet,7,200,50,0,0.0
+18:35:10,fresh,outlet,7,205,25,0,0.0
+18:35:18,fresh,outlet,7,191,55,0,0.0
+18:35:26,fresh,outlet,7,216,71,0,0.0
+18:35:34,fresh,outlet,7,309,69,0,0.0
+18:35:44,fresh,inlet,7,396089,163690,12100,258.2
+19:04:00,after burn,outlet,7,2717,419,0,0.3
+19:04:10,after burn,outlet,7,2434,397,0,0.4
+19:04:21,after burn,outlet,7,2226,297,0,0.3
+19:04:31,after burn,outlet,7,2263,355,0,0.3
+19:04:40,after burn,outlet,7,1904,309,0,0.3
+19:04:50,after burn,outlet,7,2430,389,0,0.3
