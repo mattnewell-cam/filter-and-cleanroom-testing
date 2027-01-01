@@ -66,9 +66,10 @@ Swept 1 Jan 02:37-02:47, order 1, 2, 3 (the tester), then the control at about 0
 | 3 | 0.203% | 0.170% | 0.264% | 103% | 96% ± 2 | 99% | 95% |
 | Control | 0.291% | 0.234% | 0.276% | 104% | 101% ± 1 | - | - |
 
-- **337 mg/m² more on piece 1 (1,045 in all, 117 h) took it from 88% to 73% of the control; the 577 before that cost about 2 points.** Why this leg cost so much more isn't known.
+- **303 mg/m² more on piece 1 (1,011 in all, 117 h) took it from 88% to 73% of the control; the 577 before that cost about 2 points.** Why this leg cost so much more isn't known.
 - The control reads as it did fresh, so the drop isn't the night's sweeps reading low. Pieces 2 and 3 are 3-4 points down on 30 Dec against the control, about the size of the errors.
 - Incense at the same dose: about 50% (between 780 mg/m², 55%, and 1,232, 47%).
 - Pressure wasn't logged (logger running, not recording). The control was at 99.8 Pa, read from the live page's last minute; 1 to 3 are taken as 100. At 90 Pa piece 1 would be 72%, at 110 Pa 76%. 450 Pa over the stack and running the whole time are assumed too.
-- Mean PM2.5 7.7 µg/m³. Two smoky spells: 31 Dec 01:40-07:00 (up to 33 µg/m³, 95 mg/m²) and from 23:15 on New Year's Eve (up to 25 µg/m³, 42 mg/m²). **Neither is city-wide outdoor air:** the two monitors used above read 1-4 µg/m³ throughout (`outdoor_pm25_leg3.csv`). No sweep was taken on 31 Dec. The first rose over an hour and had 0.5 µm at 48% of 0.3 µm, where incense gives 35-38%; the second was finer, 31-33%. Sources not known.
+- Mean PM2.5 6.9 µg/m³ without the nebuliser below. **31 Dec from 23:16: a nebuliser with salt in it, run in the room (the tester), up to 25 µg/m³.** Taken off the dose: 34 mg/m², everything above the 2.8 µg/m³ just before it. Its particles were finer than incense (0.5 µm at 31-33% of 0.3 µm), which fits. It is still in `temtop_141_leg3.csv`.
+- One other spell, 31 Dec 01:40-07:00 (up to 33 µg/m³, 95 mg/m²), is counted. **It isn't city-wide outdoor air:** the two monitors used above read 1-4 µg/m³ throughout (`outdoor_pm25_leg3.csv`). No sweep was taken that night. It rose over an hour and had 0.5 µm at 48% of 0.3 µm, where incense gives 35-38%. Source not known.
 - Smoke left from the sweeps was still clearing when this leg started (18 µg/m³ in the first 20 min, back to 8 by 04:30): about 5 mg/m² of the dose.
