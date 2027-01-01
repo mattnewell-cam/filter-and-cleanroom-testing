@@ -14,8 +14,8 @@ v=speed('teda',150); X=[(D.fromisoformat(r[0]+' '+r[1]),float(r[2])) for r in (l
 def dose(a,b):
     q=[x for x in X if a<=x[0]<=b]; I=sum((y[0]-x[0]).total_seconds()/3600*(x[1]+y[1])/2 for x,y in zip(q,q[1:])); h=(q[-1][0]-q[0][0]).total_seconds()/3600; return h,I/h,I*v*.036
 for name,a,b in(('leg 3, 30 Dec 02:57 to 1 Jan 02:17',D(2026,12,30,2,57),D(2027,1,1,2,18)),('31 Dec 01:40-07:00',D(2026,12,31,1,40),D(2026,12,31,7)),('31 Dec 23:15 to 1 Jan 02:17',D(2026,12,31,23,15),D(2027,1,1,2,18))): print('%s: %.1f h, mean PM2.5 %.1f, %.0f mg/m2'%(name,*dose(a,b)))
-# 31 Dec 23:16 onwards is salt from a nebuliser run in the room, not room air: what it added over the air just before is taken off the dose
-S0,S1=D(2026,12,31,23,16),D(2027,1,1,2,18); BASE=sum(x[1] for x in X if D(2026,12,31,22,45)<=x[0]<S0)/sum(1 for x in X if D(2026,12,31,22,45)<=x[0]<S0)
+# 31 Dec 01:35-07:00 is salt from a nebuliser run in the room, not room air: what it added over the air just before is taken off the dose
+S0,S1=D(2026,12,31,1,35),D(2026,12,31,7); before=[x[1] for x in X if D(2026,12,31,0,30)<=x[0]<D(2026,12,31,1,25)]; BASE=sum(before)/len(before)
 h,pm,d=dose(S0,S1); SALT=(pm-BASE)*h*v*.036; ALL=dose(D(2026,12,30,2,57),D(2027,1,1,2,18)); LEG3=ALL[2]-SALT
 print(f"nebuliser: {SALT:.0f} mg/m2 above {BASE:.1f} ug/m3; leg 3 without it {LEG3:.0f} mg/m2, mean PM2.5 {LEG3/ALL[0]/v/.036:.1f}; all three legs {131.1+576.9+LEG3:.0f}")
 C=KEPT['control'][0]; REL={k:100*q/C for k,(q,_) in KEPT.items() if k!='control'}; print('QF kept relative to the control:',{k:f'{x:.1f}' for k,x in REL.items()})
