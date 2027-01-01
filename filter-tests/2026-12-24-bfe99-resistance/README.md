@@ -29,3 +29,9 @@
 - The two big-bag fills disagree with each other (7.8, 10) and leaked most at the end (34, 51 Pa); the two small-bag fills agree (6.0, 6.2) and leaked least (12, 3 Pa).
 - If the layer is 6.1, the big bag lost 45 L in the first fill and 104 L in this one, 9 and 14 L/min on average, against 15 and 22 L/min at the end. So a leak through the whole fill could account for both. Not shown directly.
 - Keep 6.1. **Reopened 28 Dec (the tester): dropping the two big-bag fills isn't well supported.** TEDA's resistance has since been found to rise with pressure (4.4 at 29 Pa to 7.2 at 397), and the same rise from 6.2 at 18 Pa would give 8.3 at 80 Pa, close to the first fill's 7.8. The small-bag 6.0 at 61 Pa doesn't fit that. So 6.1 is good near 18 Pa, where the BFE99 pieces were loaded (5 V); above that it could be up to about 8.
+
+## Was dropping the 10 justified? Rechecked 1 Jan 2027
+
+- **Dropping the 10 itself: yes.** Up to the moment the pressure starts to drop, that fill gives 8.1. The rest comes from the last 165 s, when up to 70% of the loose-bag flow was leaking out and the bag was knocked. The same bag at a slightly higher pressure gave 7.8.
+- **Settling on 6.1: no.** Counted the same way, up to the drop, the two big-bag fills give 7.2 and 8.1. To get 6.1 from the fourth, at least 32 L would have to leak out before the bag began to tighten, about a third of the end leak, while it was still loose. Nobody tested that. The leak was a guess made that evening.
+- So the resistance is somewhere around 6 to 8, not settled. At 8, speeds and doses worked out with 6.1 are 24% too high.
