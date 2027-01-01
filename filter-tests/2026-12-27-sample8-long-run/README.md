@@ -54,3 +54,18 @@ control: 99.9 Pa, inlet 287079/L, outlet 836/L +-6%, through 0.291%, 2.54 logs, 
 - Piece 3 includes its first reading, 1,493; without it 0.175%.
 - Each piece let through more than the one tested before it, as with A, B, C (`../2026-12-27-abc-100pa`). By chance both batches would come out in rising order 1 time in 144. The speed test's 1A, 1B, 2A, 2B did not do this. Cause: the pieces themselves (see above). With BFE99 on 25 Dec the pieces were the cause: an earlier piece put back read as before.
 - Pieces that caught little or no smoke have also read better later than when fresh: C 110% of its QF, BFE99 layers 4 and 5 103-107%.
+
+## Third leg, 30 Dec 02:57 to 1 Jan 02:17: 47 h more (`temtop_141_leg3.csv`, `after_3.csv`, `after_3.py`)
+
+Swept 1 Jan 02:37-02:47, order 1, 2, 3 (the tester); the control wasn't swept. Sweep times come from matching the spoken inlet readings to the inlet log.
+
+| Piece | Fresh | 30 Dec | 1 Jan | QF kept, 30 Dec | 1 Jan |
+|---|---|---|---|---|---|
+| 1 (front) | 0.053% | 0.108% | 0.388% | 91% | **74% ± 1** |
+| 2 | 0.121% | 0.100% | 0.154% | 103% | 97% ± 2 |
+| 3 | 0.203% | 0.170% | 0.264% | 103% | 96% ± 2 |
+
+- **337 mg/m² more on piece 1 (1,045 in all, 117 h) and it lost 17 points; the 577 before that cost none outright.** Pieces 2 and 3 read 6-7 points lower than on 30 Dec too, about what the control moved by between 28 and 30 Dec, so part of the drop may be the day's sweeps. Against the mean of 2 and 3, piece 1 keeps 77%, from 88% (30 Dec, same basis).
+- Incense at the same dose: about 50% (between 780 mg/m², 55%, and 1,232, 47%).
+- Pressure wasn't logged (logger running, not recording): 100 Pa assumed in the sweeps. At 90 Pa piece 1 would be 72%, at 110 Pa 76%. 450 Pa over the stack and running the whole time are assumed too.
+- Mean PM2.5 7.7 µg/m³. Two smoky spells, sources not known: 31 Dec 01:40-07:00 (up to 33 µg/m³, 95 mg/m²) and from 23:15 on New Year's Eve (up to 25 µg/m³, 42 mg/m²).

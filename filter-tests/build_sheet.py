@@ -17,7 +17,7 @@ def script(f,name='mod'):                                  # run one of the test
         with contextlib.redirect_stdout(io.StringIO()): exec(compile(open(p,encoding='utf8').read(),str(p),'exec'),g)
     finally: os.chdir(old[0]); sys.path[:]=old[1]
     return g
-def dt(day,t): return D.fromisoformat(f'2026-12-{day:02d} {t.strip()}')
+def dt(day,t): return D.fromisoformat(f'2026-12-01 {t.strip()}')+TD(days=day-1)                    # day 32 is 1 Jan 2027
 def log(f):
     o=[]
     for r in csv.reader(open(T/f,encoding='utf-8-sig')):
@@ -33,9 +33,9 @@ W={r['volts']:float(r['baffle_off_pa']) for r in rows('2026-12-24-baffle-pressur
 SW=[]; RD=[]; BN=[]                                        # sweeps, readings, burns
 BF,TE='BFE99','TEDA P3'; FAN,MEAS='24 Dec fan sweep','measured'
 N={'v':'Voltage sweeps, then IPA','o':'Overnight incense at 10 V','3':'Three pieces: room air, incense, IPA','4':'Incense in ten bursts','2':'Two layers','p':'Two layers with PTFE between','5':'Five layers',
-   't':'Incense in nine bursts','i':'IPA','s':'Salt in a box, then sprayed into the fan','sp':'Does air speed change the damage?','abc':'Loading at about 1 cm/s','l':'Long run, 70 h of room air','w':'Paper towel','u':'Counter undercount','f':'Fulio PTFE'}
+   't':'Incense in nine bursts','i':'IPA','s':'Salt in a box, then sprayed into the fan','sp':'Does air speed change the damage?','abc':'Loading at about 1 cm/s','l':'Long run, 117 h of room air','w':'Paper towel','u':'Counter undercount','f':'Fulio PTFE'}
 def sw(day,test,med,piece,state,v,pa,basis,inlet,outlet,dose=None,fresh=None,layers=1,air='incense smoke',note=''):
-    SW.append(dict(day=D(2026,12,day),test=N[test],med=med,piece=piece,state=state,v=v,pa=pa,basis=basis,inlet=inlet,outlet=outlet,dose=dose,fresh=fresh,layers=layers,air=air,note=note,key=(test,med,piece,state,str(v if v else round(pa) if pa else '')))); return SW[-1]['key']
+    SW.append(dict(day=D(2026,12,1)+TD(days=day-1),test=N[test],med=med,piece=piece,state=state,v=v,pa=pa,basis=basis,inlet=inlet,outlet=outlet,dose=dose,fresh=fresh,layers=layers,air=air,note=note,key=(test,med,piece,state,str(v if v else round(pa) if pa else '')))); return SW[-1]['key']
 def rd(t,test,piece,stage,pos,v,pa,c3,c5=None,c1=None,pm=None,n=None):
     f=lambda x:None if x in('',None) else float(x)
     RD.append([t,N[test],piece,stage,pos,f(v),f(pa),n,f(c3),f(c5),f(c1),f(pm)])
@@ -173,11 +173,11 @@ for r in rows('2026-12-27-sample8-slow/after.csv'):
     sw(27,'abc',TE,r['piece'],state,None,st.mean(y for t,y in pr if s(r['start'])+5<=t<=s(r['end'])-10),MEAS,*spoken(r,'abc',27,state,r['start']),fresh=fk[r['piece']],note={'A':'front','B':'behind A','C':'behind B; more than 100% not explained'}[r['piece']])
 bn('abc.1','abc',TE,'A, B, C in that order',1,'incense',dt(27,'01:38:00'),dt(27,'01:44:35'),None,14,None,note='Dose not measured'); bn('abc.2','abc',TE,'A, B, C in that order',2,'incense',dt(27,'01:51:40'),dt(27,'02:00:05'),None,15,None,note='Dose not measured')
 # TEDA, long run
-B2=script('2026-12-27-sample8-long-run/after_2.py'); LF='2026-12-27-sample8-long-run/'
-for f,pf,day,state,dose in(('fresh.csv','f',27,'Fresh',0),('after.csv','a',28,'After 23 h','l.1'),('after_2.csv','b',30,'After 70 h','l.2')):
+B2=script('2026-12-27-sample8-long-run/after_2.py'); B3=script('2026-12-27-sample8-long-run/after_3.py'); LF='2026-12-27-sample8-long-run/'
+for f,pf,day,state,dose in(('fresh.csv','f',27,'Fresh',0),('after.csv','a',28,'After 23 h','l.1'),('after_2.csv','b',30,'After 70 h','l.2'),('after_3.csv',None,32,'After 117 h','l.3')):
     for r in rows(LF+f):
-        i,o=spoken(r,'l',day,state,r['start']); k=r['piece']; sw(day,'l',TE,'L-'+k,state if k!='control' or f=='fresh.csv' else state+' (kept out)',None,B2[pf][k][0],MEAS,i,o,dose=dose if k=='1' or dose==0 else None,fresh=None if f=='fresh.csv' else next(x['key'] for x in SW if x['piece']=='L-'+k and x['state']=='Fresh'),note='' if f=='fresh.csv' else {'1':'front','2':'behind 1','3':'behind 2','control':'unloaded'}[k])
-d1,d2=B2['DOSES']; bn('l.1','l',TE,'L-1, L-2, L-3 in that order',1,'room air, over half of the dose left-over incense',dt(27,'03:42:00'),dt(28,'02:20:00'),None,450,d1); bn('l.2','l',TE,'L-1, L-2, L-3 in that order',2,'room air, window open',dt(28,'03:08:00'),dt(30,'02:07:00'),None,450,d2-d1,after='l.1',note='216 of this came on the evening of 29 Dec from an indoor source')
+        i,o=spoken(r,'l',day,state,r['start']); k=r['piece']; sw(day,'l',TE,'L-'+k,state if k!='control' or f=='fresh.csv' else state+' (kept out)',None,B2[pf][k][0] if pf else 100,MEAS if pf else 'assumed, not logged',i,o,dose=dose if k=='1' or dose==0 else None,fresh=None if f=='fresh.csv' else next(x['key'] for x in SW if x['piece']=='L-'+k and x['state']=='Fresh'),note='' if f=='fresh.csv' else {'1':'front','2':'behind 1','3':'behind 2','control':'unloaded'}[k])
+d1,d2=B2['DOSES']; bn('l.1','l',TE,'L-1, L-2, L-3 in that order',1,'room air, over half of the dose left-over incense',dt(27,'03:42:00'),dt(28,'02:20:00'),None,450,d1); bn('l.2','l',TE,'L-1, L-2, L-3 in that order',2,'room air, window open',dt(28,'03:08:00'),dt(30,'02:07:00'),None,450,d2-d1,after='l.1',note='216 of this came on the evening of 29 Dec from an indoor source'); bn('l.3','l',TE,'L-1, L-2, L-3 in that order',3,'room air',dt(30,'02:57:00'),dt(32,'02:17:00'),None,450,B3['LEG3'],after='l.2',note='Pressure and run time assumed')
 # paper towel
 for v,x,pm in((7.8,6300,3.2),(5,8200,5.2),(12,4400,1.8)): sw(28,'w','Paper towel','-','Fresh',v,None,'not measured',true(15600),true(x),air='room air',note='Rough'); rd(D(2026,12,28,18,59),'w','-','fresh','outlet',v,None,x,pm=pm)
 rd(D(2026,12,28,18,59),'w','-','fresh','inlet',None,None,15600,pm=12.2)
@@ -187,7 +187,7 @@ RD.sort(key=lambda r:(r[0],r[7] or 0))
 
 # minute logs of both counters, joined, with where each one was
 C={'a':{},'b':{}}; t0=D(2026,12,23,21,30)
-for k,fs in(('a',['2026-12-24-bfe99-degradation/raw/temtop_141.csv','2026-12-26-counts-vs-pm25/temtop_141.csv','2026-12-24-bfe99-two-layer/temtop_141_24dec.csv','2026-12-25-bfe99-ptfe-between/temtop_141_25dec.csv','2026-12-25-bfe99-five-layer/temtop_141.csv','2026-12-26-sample8-teda-p3/temtop_141.csv','2026-12-26-salt/temtop_141.csv','2026-12-26-salt-direct-spray/temtop_141.csv',F+'temtop_141.csv',LF+'temtop_141.csv',LF+'temtop_141_leg2.csv']),
+for k,fs in(('a',['2026-12-24-bfe99-degradation/raw/temtop_141.csv','2026-12-26-counts-vs-pm25/temtop_141.csv','2026-12-24-bfe99-two-layer/temtop_141_24dec.csv','2026-12-25-bfe99-ptfe-between/temtop_141_25dec.csv','2026-12-25-bfe99-five-layer/temtop_141.csv','2026-12-26-sample8-teda-p3/temtop_141.csv','2026-12-26-salt/temtop_141.csv','2026-12-26-salt-direct-spray/temtop_141.csv',F+'temtop_141.csv',LF+'temtop_141.csv',LF+'temtop_141_leg2.csv',LF+'temtop_141_leg3.csv']),
             ('b',['2026-12-24-bfe99-degradation/raw/temtop_142.csv','2026-12-24-bfe99-small-holder/inlet_temtop_142.csv','2026-12-26-counts-vs-pm25/temtop_142.csv','2026-12-26-salt/temtop_142.csv','2026-12-26-salt-direct-spray/temtop_142.csv',F+'temtop_142.csv',LF+'temtop_142.csv'])):
     for f in fs:
         for r in log(f):
@@ -195,7 +195,7 @@ for k,fs in(('a',['2026-12-24-bfe99-degradation/raw/temtop_141.csv','2026-12-26-
 turn='inlet and outlet in turn'
 WIN=[(23,'23:04:00',23,'23:41:30','v','outlet',turn),(23,'23:52:00',24,'00:08:30','v','outlet',turn),(23,'21:48:00',24,'11:41:00','o','outlet','inlet'),(24,'11:41:01',24,'13:06:00','3','outlet','inlet'),(24,'14:24:00',24,'18:07:00','4','outlet, PTFE over the counter during burns',turn),(24,'18:18:00',24,'19:18:00','2','inlet','outlet'),
      (24,'23:39:00',25,'00:04:00','p','inlet','outlet'),(25,'00:22:00',25,'02:20:00','5','inlet','outlet'),(25,'11:35:00',25,'11:43:00','5','inlet','outlet'),(26,'00:17:00',26,'03:05:00','t','inlet','outlet'),(26,'12:27:00',26,'14:44:00','t','inlet','outlet'),(26,'17:44:00',26,'18:55:00','s','outlet','inlet'),(26,'19:57:00',26,'20:12:30','s','inlet','outlet'),
-     (26,'21:57:00',27,'00:05:00','sp','inlet','outlet'),(27,'03:15:00',28,'02:41:00','l','inlet','outlet'),(28,'03:07:00',30,'02:36:00','l','inlet','outlet')]
+     (26,'21:57:00',27,'00:05:00','sp','inlet','outlet'),(27,'03:15:00',28,'02:41:00','l','inlet','outlet'),(28,'03:07:00',30,'02:36:00','l','inlet','outlet'),(30,'02:57:00',32,'02:47:30','l','inlet','outlet')]
 WIN=[(dt(a,b),dt(c,d),t,p,q) for a,b,c,d,t,p,q in WIN]; LG=[]
 for k in'ab':
     for t,r in C[k].items():
@@ -279,7 +279,7 @@ TS=[('23 Dec',N['v'],BF,'One layer, 74 mm holder, 3-12 V, then the same after is
 ('26 Dec','TEDA bag fills',TE,'Resistance from seven bag fills','4.4 Pa per cm/s at 29 Pa, rising to 7.2 at 397 Pa','2026-12-26-sample8-resistance'),
 ('26 Dec',N['sp'],TE,'Two layers loaded at 10 cm/s, another two at 31 cm/s','At 830 mg/m² the front layer keeps 66% at 10 cm/s and about 59% at 31. The layer behind keeps 91% and about 93%','2026-12-26-sample8-speed'),
 ('27 Dec',N['abc'],TE,'Three layers loaded at about 15 Pa across the stack','Front layer keeps 77%, the one behind 93%. The third read better than fresh, not explained','2026-12-27-sample8-slow'),
-('27-30 Dec',N['l'],TE,'Three layers at 450 Pa, a fourth piece kept out as a control','After 708 mg/m² the front layer keeps 88% against the control, the two behind 99%','2026-12-27-sample8-long-run'),
+('27 Dec - 1 Jan',N['l'],TE,'Three layers at 450 Pa, a fourth piece kept out as a control','After 708 mg/m² the front layer keeps 88% against the control, the two behind 99%. After 1,045 mg/m² it keeps 74% and the two behind 97% and 96%; the control was not swept that day','2026-12-27-sample8-long-run'),
 ('28 Dec',N['w'],'Paper towel','Three fan voltages, speed not measured','53% through at 5 V, 40% at 7.8 V, 28% at 12 V. Rough','2026-12-28-paper-towel')]
 def P(k): r=SW[pos[k]-2]; return r['outlet']/r['inlet']
 kept=lambda k:100*math.log(P(k))/math.log(P(SW[pos[k]-2]['fresh']))
@@ -307,7 +307,7 @@ def block(col,items,name,x='H',y='S'):
 k4=lambda n,v='5':('4',BF,'4',f'After burst {n}' if n else 'Fresh',v); kt=lambda n:('t',TE,'T1',f'After burst {n}' if n else 'Fresh','6')
 start=r; block(2,[(k4(n),1 if n==0 else None) for n in range(11)],'q1'); block(3,[(kt(n),1 if n==0 else None) for n in range(10)],'q2'); ks=[('s',TE,'T3',x,'6') for x in('Fresh','After first salt','After more salt','After salt sprayed into the fan')]
 block(4,[(ks[0],1),(ks[1],None),(ks[2],None)],'q3'); block(5,[(ks[2],None),(ks[3],None)],'q4')
-con=[x['key'] for x in SW if x['piece']=='L-control']; one=[x['key'] for x in SW if x['piece']=='L-1']; block(6,[(one[0],1),(one[1],f'=Sweeps!S{pos[one[1]]}/Sweeps!S{pos[con[1]]}'),(one[2],f'=Sweeps!S{pos[one[2]]}/Sweeps!S{pos[con[2]]}')],'q5'); blocks['kept']=(start,r-1)
+con=[x['key'] for x in SW if x['piece']=='L-control']; one=[x['key'] for x in SW if x['piece']=='L-1']; block(6,[(one[0],1),(one[1],f'=Sweeps!S{pos[one[1]]}/Sweeps!S{pos[con[1]]}'),(one[2],f'=Sweeps!S{pos[one[2]]}/Sweeps!S{pos[con[2]]}'),(one[3],f'=Sweeps!S{pos[one[3]]}/AVERAGE('+','.join(f"Sweeps!S{pos[x['key']]}" for x in SW if x['piece'] in('L-2','L-3') and x['state']=='After 117 h')+')')],'q5')   # no control on 1 Jan: against the two layers behind; blocks['kept']=(start,r-1)
 def head(names):
     global r; r+=1
     for j,t in enumerate(names,1): c=cd.cell(r,j,t); c.font=Font(name='Arial',size=10,bold=True,color='FFFFFF'); c.fill=HF; c.alignment=Alignment(wrap_text=True)
