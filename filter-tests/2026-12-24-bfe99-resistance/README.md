@@ -34,4 +34,4 @@
 
 - **Dropping the 10 itself: yes.** Up to the moment the pressure starts to drop, that fill gives 8.1. The rest comes from the last 165 s, when up to 70% of the loose-bag flow was leaking out and the bag was knocked. The same bag at a slightly higher pressure gave 7.8.
 - **Settling on 6.1: no.** Counted the same way, up to the drop, the two big-bag fills give 7.2 and 8.1. To get 6.1 from the fourth, at least 32 L would have to leak out before the bag began to tighten, about a third of the end leak, while it was still loose. Nobody tested that. The leak was a guess made that evening.
-- So the resistance is somewhere around 6 to 8, not settled. At 8, speeds and doses worked out with 6.1 are 24% too high.
+- So the resistance is somewhere around 6 to 8, not settled. At 8, the true speeds and doses would be 24% lower than the ones worked out with 6.1.
