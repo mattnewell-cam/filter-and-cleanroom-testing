@@ -176,7 +176,7 @@ bn('abc.1','abc',TE,'A, B, C in that order',1,'incense',dt(27,'01:38:00'),dt(27,
 B2=script('2026-12-27-sample8-long-run/after_2.py'); B3=script('2026-12-27-sample8-long-run/after_3.py'); LF='2026-12-27-sample8-long-run/'
 for f,pf,day,state,dose in(('fresh.csv','f',27,'Fresh',0),('after.csv','a',28,'After 23 h','l.1'),('after_2.csv','b',30,'After 70 h','l.2'),('after_3.csv',None,32,'After 117 h','l.3')):
     for r in rows(LF+f):
-        i,o=spoken(r,'l',day,state,r['start']); k=r['piece']; sw(day,'l',TE,'L-'+k,state if k!='control' or f=='fresh.csv' else state+' (kept out)',None,B2[pf][k][0] if pf else 100,MEAS if pf else 'assumed, not logged',i,o,dose=dose if k=='1' or dose==0 else None,fresh=None if f=='fresh.csv' else next(x['key'] for x in SW if x['piece']=='L-'+k and x['state']=='Fresh'),note='' if f=='fresh.csv' else {'1':'front','2':'behind 1','3':'behind 2','control':'unloaded'}[k])
+        i,o=spoken(r,'l',day,state,r['start']); k=r['piece']; sw(day,'l',TE,'L-'+k,state if k!='control' or f=='fresh.csv' else state+' (kept out)',None,B2[pf][k][0] if pf else B3['PAS'][k],MEAS if pf or k=='control' else 'assumed, not logged',i,o,dose=dose if k=='1' or dose==0 else None,fresh=None if f=='fresh.csv' else next(x['key'] for x in SW if x['piece']=='L-'+k and x['state']=='Fresh'),note='' if f=='fresh.csv' else {'1':'front','2':'behind 1','3':'behind 2','control':'unloaded'}[k])
 d1,d2=B2['DOSES']; bn('l.1','l',TE,'L-1, L-2, L-3 in that order',1,'room air, over half of the dose left-over incense',dt(27,'03:42:00'),dt(28,'02:20:00'),None,450,d1); bn('l.2','l',TE,'L-1, L-2, L-3 in that order',2,'room air, window open',dt(28,'03:08:00'),dt(30,'02:07:00'),None,450,d2-d1,after='l.1',note='216 of this came on the evening of 29 Dec from an indoor source'); bn('l.3','l',TE,'L-1, L-2, L-3 in that order',3,'room air',dt(30,'02:57:00'),dt(32,'02:17:00'),None,450,B3['LEG3'],after='l.2',note='Pressure and run time assumed')
 # paper towel
 for v,x,pm in((7.8,6300,3.2),(5,8200,5.2),(12,4400,1.8)): sw(28,'w','Paper towel','-','Fresh',v,None,'not measured',true(15600),true(x),air='room air',note='Rough'); rd(D(2026,12,28,18,59),'w','-','fresh','outlet',v,None,x,pm=pm)
@@ -279,7 +279,7 @@ TS=[('23 Dec',N['v'],BF,'One layer, 74 mm holder, 3-12 V, then the same after is
 ('26 Dec','TEDA bag fills',TE,'Resistance from seven bag fills','4.4 Pa per cm/s at 29 Pa, rising to 7.2 at 397 Pa','2026-12-26-sample8-resistance'),
 ('26 Dec',N['sp'],TE,'Two layers loaded at 10 cm/s, another two at 31 cm/s','At 830 mg/m² the front layer keeps 66% at 10 cm/s and about 59% at 31. The layer behind keeps 91% and about 93%','2026-12-26-sample8-speed'),
 ('27 Dec',N['abc'],TE,'Three layers loaded at about 15 Pa across the stack','Front layer keeps 77%, the one behind 93%. The third read better than fresh, not explained','2026-12-27-sample8-slow'),
-('27 Dec - 1 Jan',N['l'],TE,'Three layers at 450 Pa, a fourth piece kept out as a control','After 708 mg/m² the front layer keeps 88% against the control, the two behind 99%. After 1,045 mg/m² it keeps 74% and the two behind 97% and 96%; the control was not swept that day','2026-12-27-sample8-long-run'),
+('27 Dec - 1 Jan',N['l'],TE,'Three layers at 450 Pa, a fourth piece kept out as a control','After 708 mg/m² the front layer keeps 88% against the control, the two behind 99%. After 1,045 mg/m²: 73%, 96% and 95%','2026-12-27-sample8-long-run'),
 ('28 Dec',N['w'],'Paper towel','Three fan voltages, speed not measured','53% through at 5 V, 40% at 7.8 V, 28% at 12 V. Rough','2026-12-28-paper-towel')]
 def P(k): r=SW[pos[k]-2]; return r['outlet']/r['inlet']
 kept=lambda k:100*math.log(P(k))/math.log(P(SW[pos[k]-2]['fresh']))
@@ -307,7 +307,7 @@ def block(col,items,name,x='H',y='S'):
 k4=lambda n,v='5':('4',BF,'4',f'After burst {n}' if n else 'Fresh',v); kt=lambda n:('t',TE,'T1',f'After burst {n}' if n else 'Fresh','6')
 start=r; block(2,[(k4(n),1 if n==0 else None) for n in range(11)],'q1'); block(3,[(kt(n),1 if n==0 else None) for n in range(10)],'q2'); ks=[('s',TE,'T3',x,'6') for x in('Fresh','After first salt','After more salt','After salt sprayed into the fan')]
 block(4,[(ks[0],1),(ks[1],None),(ks[2],None)],'q3'); block(5,[(ks[2],None),(ks[3],None)],'q4')
-con=[x['key'] for x in SW if x['piece']=='L-control']; one=[x['key'] for x in SW if x['piece']=='L-1']; block(6,[(one[0],1),(one[1],f'=Sweeps!S{pos[one[1]]}/Sweeps!S{pos[con[1]]}'),(one[2],f'=Sweeps!S{pos[one[2]]}/Sweeps!S{pos[con[2]]}'),(one[3],f'=Sweeps!S{pos[one[3]]}/AVERAGE('+','.join(f"Sweeps!S{pos[x['key']]}" for x in SW if x['piece'] in('L-2','L-3') and x['state']=='After 117 h')+')')],'q5')   # no control on 1 Jan: against the two layers behind; blocks['kept']=(start,r-1)
+con=[x['key'] for x in SW if x['piece']=='L-control']; one=[x['key'] for x in SW if x['piece']=='L-1']; block(6,[(one[0],1),(one[1],f'=Sweeps!S{pos[one[1]]}/Sweeps!S{pos[con[1]]}'),(one[2],f'=Sweeps!S{pos[one[2]]}/Sweeps!S{pos[con[2]]}'),(one[3],f'=Sweeps!S{pos[one[3]]}/Sweeps!S{pos[con[3]]}')],'q5'); blocks['kept']=(start,r-1)
 def head(names):
     global r; r+=1
     for j,t in enumerate(names,1): c=cd.cell(r,j,t); c.font=Font(name='Arial',size=10,bold=True,color='FFFFFF'); c.fill=HF; c.alignment=Alignment(wrap_text=True)

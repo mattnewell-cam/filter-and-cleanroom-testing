@@ -57,15 +57,18 @@ control: 99.9 Pa, inlet 287079/L, outlet 836/L +-6%, through 0.291%, 2.54 logs, 
 
 ## Third leg, 30 Dec 02:57 to 1 Jan 02:17: 47 h more (`temtop_141_leg3.csv`, `after_3.csv`, `after_3.py`)
 
-Swept 1 Jan 02:37-02:47, order 1, 2, 3 (the tester); the control wasn't swept. Sweep times come from matching the spoken inlet readings to the inlet log.
+Swept 1 Jan 02:37-02:47, order 1, 2, 3 (the tester), then the control at about 02:58. Times of 1 to 3 come from matching the spoken inlet readings to the inlet log.
 
-| Piece | Fresh | 30 Dec | 1 Jan | QF kept, 30 Dec | 1 Jan |
-|---|---|---|---|---|---|
-| 1 (front) | 0.053% | 0.108% | 0.388% | 91% | **74% ± 1** |
-| 2 | 0.121% | 0.100% | 0.154% | 103% | 97% ± 2 |
-| 3 | 0.203% | 0.170% | 0.264% | 103% | 96% ± 2 |
+| Piece | Fresh | 30 Dec | 1 Jan | QF kept, 30 Dec | 1 Jan | Against the control, 30 Dec | 1 Jan |
+|---|---|---|---|---|---|---|---|
+| 1 (front) | 0.053% | 0.108% | 0.388% | 91% | 74% ± 1 | 88% | **73%** |
+| 2 | 0.121% | 0.100% | 0.154% | 103% | 97% ± 2 | 99% | 96% |
+| 3 | 0.203% | 0.170% | 0.264% | 103% | 96% ± 2 | 99% | 95% |
+| Control | 0.291% | 0.234% | 0.270% | 104% | 101% ± 1 | - | - |
 
-- **337 mg/m² more on piece 1 (1,045 in all, 117 h) and it lost 17 points; the 577 before that cost none outright.** Pieces 2 and 3 read 6-7 points lower than on 30 Dec too, about what the control moved by between 28 and 30 Dec, so part of the drop may be the day's sweeps. Against the mean of 2 and 3, piece 1 keeps 77%, from 88% (30 Dec, same basis).
+- **337 mg/m² more on piece 1 (1,045 in all, 117 h) took it from 88% to 73% of the control; the 577 before that cost about 2 points.** Why this leg cost so much more isn't known.
+- The control reads as it did fresh, so the drop isn't the night's sweeps reading low. Pieces 2 and 3 are 3-4 points down on 30 Dec against the control, about the size of the errors.
 - Incense at the same dose: about 50% (between 780 mg/m², 55%, and 1,232, 47%).
-- Pressure wasn't logged (logger running, not recording): 100 Pa assumed in the sweeps. At 90 Pa piece 1 would be 72%, at 110 Pa 76%. 450 Pa over the stack and running the whole time are assumed too.
+- Pressure wasn't logged (logger running, not recording). The control was at 99.8 Pa, read from the live page's last minute; 1 to 3 are taken as 100. At 90 Pa piece 1 would be 72%, at 110 Pa 76%. 450 Pa over the stack and running the whole time are assumed too.
+- The control's closing inlet reading was given as 44052, taken as 440,520; a digit is missing.
 - Mean PM2.5 7.7 µg/m³. Two smoky spells, sources not known: 31 Dec 01:40-07:00 (up to 33 µg/m³, 95 mg/m²) and from 23:15 on New Year's Eve (up to 25 µg/m³, 42 mg/m²).
